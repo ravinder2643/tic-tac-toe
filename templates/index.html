@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Tic Tac Toe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tic Tac Toe</h1>
+            <p class="subtitle">Man vs. Machine</p>
+        </header>
+
+        <div class="setup-section" id="setupSection">
+            <div class="input-group">
+                <label for="playerName">Enter Your Name:</label>
+                <input type="text" id="playerName" placeholder="Player 1" value="" autocomplete="off">
+            </div>
+            <button id="startGameBtn" class="neon-btn">Start Game</button>
+        </div>
+
+        <div class="game-section hidden" id="gameSection">
+            <div class="score-board">
+                <div class="player-score">
+                    <span class="name" id="displayPlayerName">Player 1</span>
+                    <span class="score" id="playerScore">0</span>
+                    <span class="symbol">X</span>
+                </div>
+                <div class="streak">
+                    <span>Streak</span>
+                    <span id="streakCount">0</span>
+                </div>
+                <div class="ai-score">
+                    <span class="symbol">O</span>
+                    <span class="score" id="aiScore">0</span>
+                    <span class="name">AI Master</span>
+                </div>
+            </div>
+
+            <div class="status-message" id="statusMessage">Your turn!</div>
+
+            <div class="board" id="board">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+
+            <button id="restartBtn" class="neon-btn reset-btn">Reset Game</button>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div id="gameOverModal" class="modal hidden">
+            <div class="modal-content">
+                <h2 id="modalResultText">It's a Draw!</h2>
+                <p id="modalSubText">Would you like to try again?</p>
+                <button id="retryBtn" class="neon-btn">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
